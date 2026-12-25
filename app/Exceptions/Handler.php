@@ -2,11 +2,11 @@
 
 namespace App\Exceptions;
 
-use Exception;
 use Illuminate\Http\Response;
 use Illuminate\Database\QueryException;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
+use Throwable;
 use Illuminate\Validation\ValidationException;
 
 class Handler extends ExceptionHandler
@@ -30,10 +30,10 @@ class Handler extends ExceptionHandler
      *
      * This is a great spot to send exceptions to Sentry, Bugsnag, etc.
      *
-     * @param  \Exception  $exception
+     * @param  \Throwable  $exception
      * @return void
      */
-    public function report(Exception $exception)
+    public function report(Throwable $exception)
     {
         parent::report($exception);
     }
@@ -42,10 +42,10 @@ class Handler extends ExceptionHandler
      * Render an exception into an HTTP response.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  \Exception  $exception
+     * @param  \Throwable  $exception
      * @return \Illuminate\Http\Response
      */
-    public function render($request, Exception $exception)
+    public function render($request, Throwable $exception)
     {
         /*
          * We add a custom exception renderer here since this will be an api only backend.
@@ -62,10 +62,10 @@ class Handler extends ExceptionHandler
     /**
      * Get the json response for the exception.
      *
-     * @param Exception $exception
+     * @param Throwable $exception
      * @return \Illuminate\Http\JsonResponse
      */
-    protected function getJsonResponse(Exception $exception)
+    protected function getJsonResponse(Throwable $exception)
     {
         $debugEnabled = config('app.debug');
 
@@ -136,7 +136,7 @@ class Handler extends ExceptionHandler
      * @param \Exception $exception
      * @return int
      */
-    protected function getStatusCode(Exception $exception)
+    protected function getStatusCode(Throwable $exception)
     {
         return $this->isHttpException($exception) ? $exception->getStatusCode() : 500;
     }
